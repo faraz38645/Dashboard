@@ -1,0 +1,226 @@
+<div class="content-section">
+  <div *ngIf="!isLoading[0]; else shimmer" class="main-container">
+    <!-- <section class="breadcrumb-section">
+      <div class="action-buttons"> -->
+    <!-- <label for="darkSwitch" class="switch">
+          <input
+            id="darkSwitch"
+            type="checkbox"
+            class="checkbox"
+            (change)="toggleDarkMode($event)"
+          />
+          <div class="slider"></div>
+        </label> -->
+    <!-- </div>
+    </section> -->
+
+    <div class="hero-section">
+      <h3>Dashboard <span class="badge active ms-1">Active</span></h3>
+
+      <ul class="meta-info">
+        <li>Author: <span>Kate Rodgers</span></li>
+        <li>Created: <span>September 17, 2022</span></li>
+        <li>Updated: <span>Just now</span></li>
+      </ul>
+
+      <div class="tab-buttons">
+        <button
+          class="tab-btn"
+          [class.active]="selectedTab === 'tab1'"
+          (click)="selectTab('tab1')"
+        >
+          Overview
+        </button>
+        <button
+          class="tab-btn"
+          [class.active]="selectedTab === 'tab2'"
+          (click)="selectTab('tab2')"
+        >
+          Tasks
+        </button>
+        <button
+          class="tab-btn"
+          [class.active]="selectedTab === 'tab3'"
+          (click)="selectTab('tab3')"
+        >
+          Team
+        </button>
+        <button
+          class="tab-btn"
+          [class.active]="selectedTab === 'tab4'"
+          (click)="selectTab('tab4')"
+        >
+          Activity
+        </button>
+        <button
+          class="tab-btn"
+          [class.active]="selectedTab === 'tab5'"
+          (click)="selectTab('tab5')"
+        >
+          Settings
+        </button>
+      </div>
+    </div>
+
+    <section class="info-cards">
+      <div class="card" *ngFor="let card of [1, 2, 3, 4, 5, 6]">
+        <div class="card-title">
+          Integrator Job
+          <i class="fas fa-info-circle me-2"></i>
+        </div>
+        <div class="card-subtitle" [ngClass]="card % 2 ? 'loss' : 'growth'">
+          XXXX-XXX-XX
+        </div>
+      </div>
+    </section>
+
+    <section class="table-control">
+      <div>
+        <input
+          class="form-control"
+          type="search"
+          #searchBox
+          placeholder="Search"
+          aria-label="Search"
+          (input)="searchList(searchBox.value)"
+        />
+        <button class="btn btn-primary ms-2">Search</button>
+        <div class="ms-2 multi-select">
+          <div class="multi-select-header" (click)="toggleDropdown()">
+            {{ getSelectedText() }}
+            <span class="arrow" [class.open]="isOpen"
+              ><i class="fa-solid fa-circle-chevron-down"></i
+            ></span>
+          </div>
+          <div class="multi-select-options" *ngIf="isOpen">
+            <label *ngFor="let option of options">
+              <input
+                type="checkbox"
+                [checked]="isSelected(option)"
+                (change)="toggleSelection(option)"
+              />
+              {{ option }}
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="table-section">
+      <table class="custom-table">
+        <thead>
+          <tr>
+            <th>
+              <input
+                type="checkbox"
+                type="checkbox"
+                [checked]="isAllSelected"
+                (change)="onSelectAll($event)"
+              />
+            </th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Status</th>
+            <th>Job Title</th>
+            <th>Location</th>
+            <th>University</th>
+          </tr>
+        </thead>
+        <tbody *ngIf="filteredRows && filteredRows.length > 0; else noRecords">
+          <tr
+            *ngFor="let row of filteredRows"
+            [class.selected]="selectedMap[row.id]"
+            (click)="onSelectRow($event, row)"
+          >
+            <td>
+              <input
+                #rowCheckbox
+                type="checkbox"
+                [checked]="selectedMap[row.id]"
+                (change)="onSelectRow($event, row)"
+              />
+            </td>
+            <td>
+              <img
+                src="./asset/images/settings.png"
+                alt="Profile"
+                class="profile-img me-2"
+                width="20"
+                height="20"
+              />{{ row.name }}
+            </td>
+            <td>{{ row.email }}</td>
+            <td>
+              <span
+                class="badge"
+                [class]="row.status == 'Active' ? 'active' : 'inactive'"
+                >{{ row.status }}</span
+              >
+            </td>
+            <td>{{ row.jobTitle }}</td>
+            <td>
+              <img
+                src="./asset/images/settings.png"
+                alt="Profile"
+                class="profile-img me-2"
+                width="20"
+                height="20"
+              />{{ row.location }}
+            </td>
+            <td>{{ row.university }}</td>
+          </tr>
+          <!-- <tr *ngFor="let row of [1, 2, 3]">
+            <td><input type="checkbox" /></td>
+            <td>
+              <img
+                src="./asset/images/settings.png"
+                alt="Profile"
+                class="profile-img me-2"
+                width="20"
+                height="20"
+              />Larry
+            </td>
+            <td>twitter</td>
+            <td><span class="badge inactive">Inactive</span></td>
+            <td>Otto</td>
+            <td>
+              <img
+                src="./asset/images/settings.png"
+                alt="Profile"
+                class="profile-img me-2"
+                width="20"
+                height="20"
+              />United Kingdom
+            </td>
+            <td>Otto</td>
+          </tr> -->
+        </tbody>
+      </table>
+          <app-custom-pagination
+      [totalPages]="3"
+      [currentPage]="currentPage"
+      (pageChange)="onPageChange($event)"
+    >
+    </app-custom-pagination>
+    </section>
+  </div>
+</div>
+
+<ng-template #noRecords>
+  <tbody>
+    <tr>
+      <td colspan="11" class="text-center text-muted py-4">
+        <i class="fas fa-info-circle me-2"></i> No records found.
+      </td>
+    </tr>
+  </tbody>
+</ng-template>
+
+<ng-template #shimmer>
+  <div class="skeleton-container">
+    <div class="skeleton title"></div>
+    <div class="skeleton text"></div>
+    <div class="skeleton text"></div>
+    <div class="skeleton overlay"></div>
+  </div>
+</ng-template>

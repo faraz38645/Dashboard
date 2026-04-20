@@ -1,0 +1,21 @@
+<div class="page-container">
+  <ul class="page">
+    <li class="page__btn" [class.active]="currentPage > 1" (click)="prevPage()">
+      <i class="fa fa-chevron-left"></i>
+    </li>
+
+    <li
+      *ngFor="let p of pages"
+      class="page__numbers"
+      [ngClass]="{ active: p === currentPage, page__dots: p === -1 }"
+      (click)="changePage(p)"
+    >
+      <span *ngIf="p !== -1">{{ p }}</span>
+      <span *ngIf="p === -1">...</span>
+    </li>
+
+    <li class="page__btn" [class.active]="currentPage < totalPages" (click)="nextPage()">
+      <i class="fa fa-chevron-right"></i>
+    </li>
+  </ul>
+</div>
